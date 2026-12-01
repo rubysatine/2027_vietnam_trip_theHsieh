@@ -34,25 +34,25 @@
         header {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: white;
-            padding: 20px 16px;
+            padding: 18px 16px;
             text-align: center;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         header h1 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
             letter-spacing: 1px;
         }
 
         header p {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             opacity: 0.9;
             margin-top: 4px;
         }
 
         .container {
-            padding: 16px;
+            padding: 14px 16px;
             max-width: 600px;
             margin: 0 auto;
         }
@@ -63,6 +63,63 @@
 
         .tab-content.active {
             display: block;
+        }
+
+        /* 橫向日期選擇列 */
+        .day-tabs-wrapper {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding: 4px 2px 12px 2px;
+            margin-bottom: 8px;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE 10+ */
+        }
+
+        .day-tabs-wrapper::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .day-pill {
+            flex: 0 0 auto;
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .day-pill span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        .day-pill.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(27, 67, 50, 0.25);
+        }
+
+        .day-panel {
+            display: none;
+        }
+
+        .day-panel.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .day-card {
@@ -90,21 +147,26 @@
         }
 
         .day-date {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             background: #f0f4f1;
             color: var(--primary);
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 12px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .hotel-tag {
-            font-size: 0.8rem;
-            color: #b5838d;
-            margin-bottom: 12px;
+            font-size: 0.82rem;
+            color: #9d5c63;
+            background: #fdf6f6;
+            padding: 6px 10px;
+            border-radius: 8px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
+            font-weight: 500;
         }
 
         .timeline {
@@ -125,7 +187,11 @@
 
         .timeline-item {
             position: relative;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 4px;
         }
 
         .timeline-item::before {
@@ -140,13 +206,13 @@
         }
 
         .time {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 700;
             color: var(--primary-light);
         }
 
         .event {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             margin-top: 2px;
             line-height: 1.45;
         }
@@ -154,8 +220,8 @@
         .sub-note {
             font-size: 0.82rem;
             color: var(--text-muted);
-            margin-top: 3px;
-            line-height: 1.4;
+            margin-top: 4px;
+            line-height: 1.45;
         }
 
         .map-btn {
@@ -164,7 +230,7 @@
             gap: 4px;
             margin-top: 6px;
             margin-right: 6px;
-            padding: 4px 10px;
+            padding: 5px 10px;
             background-color: #e8f5e9;
             color: var(--primary);
             text-decoration: none;
@@ -179,19 +245,73 @@
             padding: 16px;
             margin-bottom: 12px;
             border: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         }
 
         .info-card h3 {
             font-size: 1rem;
             color: var(--primary);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .info-card p {
             font-size: 0.88rem;
             color: var(--text);
+            line-height: 1.55;
+            margin-bottom: 8px;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .weather-box {
+            background: #f4f7f5;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2ebe5;
+        }
+
+        .weather-box .loc {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .weather-box .temp {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #b5651d;
+            margin-bottom: 4px;
+        }
+
+        .weather-box .desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .outfit-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .outfit-list li {
+            font-size: 0.88rem;
             line-height: 1.5;
-            margin-bottom: 6px;
+            padding: 6px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .outfit-list li:last-child {
+            border-bottom: none;
         }
 
         .check-list {
@@ -203,6 +323,11 @@
             align-items: center;
             padding: 10px 0;
             border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .check-item:last-child {
+            border-bottom: none;
         }
 
         .check-item input {
@@ -212,30 +337,12 @@
             accent-color: var(--primary);
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 8px;
-            font-size: 0.85rem;
-        }
-
-        th, td {
-            padding: 10px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            background-color: #f1f5f9;
-            color: var(--primary);
-        }
-
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            height: 60px;
+            height: 62px;
             background: var(--nav-bg);
             display: flex;
             justify-content: space-around;
@@ -277,280 +384,308 @@
     </header>
 
     <div class="container">
-        <!-- 每日行程 -->
+        <!-- 每日行程（橫向日期分頁切換） -->
         <div id="daily" class="tab-content active">
 
+            <!-- 日期切換按鈕列 -->
+            <div class="day-tabs-wrapper" id="dayTabs">
+                <button class="day-pill active" onclick="switchDay('day1', this)">Day 1<span>2/27 (六)</span></button>
+                <button class="day-pill" onclick="switchDay('day2', this)">Day 2<span>2/28 (日)</span></button>
+                <button class="day-pill" onclick="switchDay('day3', this)">Day 3<span>3/1 (一)</span></button>
+                <button class="day-pill" onclick="switchDay('day4', this)">Day 4<span>3/2 (二)</span></button>
+                <button class="day-pill" onclick="switchDay('day5', this)">Day 5<span>3/3 (三)</span></button>
+                <button class="day-pill" onclick="switchDay('day6', this)">Day 6<span>3/4 (四)</span></button>
+                <button class="day-pill" onclick="switchDay('day7', this)">Day 7<span>3/5 (五)</span></button>
+                <button class="day-pill" onclick="switchDay('day8', this)">Day 8<span>3/6 (六)</span></button>
+            </div>
+
             <!-- Day 1 -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 1 抵達河內 ‧ 火車街 & 夜市美食</span>
-                    <span class="day-date">2/27 (六)</span>
+            <div id="day1" class="day-panel active">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">抵達河內 ‧ 火車街 & 夜市美食</span>
+                        <span class="day-date">2/27 (六)</span>
+                    </div>
+                    <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">10:30</div>
+                            <div class="event">抵達內排機場 (JX715)，7-9人座專車直達洲際飯店辦理入住</div>
+                            <a href="https://maps.google.com/?q=InterContinental+Hanoi+Westlake" class="map-btn" target="_blank">📍 洲際飯店導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">12:30</div>
+                            <div class="event">午餐：Phở 10 Lý Quốc Sư 享用代表性牛肉河粉</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">14:00</div>
+                            <div class="event">還劍湖漫步、參觀玉山祠與聖若瑟大教堂外觀</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">15:30</div>
+                            <div class="event"><b>火車一條街 (Hanoi Train Street)</b> 鐵道咖啡 ＋ Cộng Cà Phê 椰子咖啡</div>
+                            <a href="https://maps.google.com/?q=Hanoi+Train+Street" class="map-btn" target="_blank">📍 火車街導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">19:00</div>
+                            <div class="event">晚餐：Bún Chả Ta 烤肉米線 ➔ 電瓶車夜遊 & 36古街週末夜市</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">10:30</div>
-                        <div class="event">抵達內排機場 (JX715)，7-9人座專車直達洲際飯店辦理入住</div>
-                        <a href="https://maps.google.com/?q=InterContinental+Hanoi+Westlake" class="map-btn" target="_blank">📍 洲際飯店導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">12:30</div>
-                        <div class="event">午餐：Phở 10 Lý Quốc Sư 享用代表性牛肉河粉</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">14:00</div>
-                        <div class="event">還劍湖漫步、參觀玉山祠與聖若瑟大教堂外觀</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">15:30</div>
-                        <div class="event"><b>火車一條街 (Hanoi Train Street)</b> 鐵道咖啡 ＋ Cộng Cà Phê 椰子咖啡</div>
-                        <a href="https://maps.google.com/?q=Hanoi+Train+Street" class="map-btn" target="_blank">📍 火車街導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">19:00</div>
-                        <div class="event">晚餐：Bún Chả Ta 烤肉米線 ➔ 電瓶車夜遊 & 36古街週末夜市</div>
-                    </li>
-                </ul>
             </div>
 
             <!-- Day 2 -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 2 千年文廟 ‧ 同春小吃巷 ‧ SPA</span>
-                    <span class="day-date">2/28 (日)</span>
+            <div id="day2" class="day-panel">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">千年文廟 ‧ 同春小吃巷 ‧ SPA</span>
+                        <span class="day-date">2/28 (日)</span>
+                    </div>
+                    <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">09:30</div>
+                            <div class="event">文廟－國子監庭園散步（千年古蹟，全平地步道）</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">11:15</div>
+                            <div class="event"><b>同春市場 & 同春小吃巷</b> 體驗在地民情（炸蝦餅、田螺米線、甜湯）</div>
+                            <a href="https://maps.google.com/?q=Ngo+Dong+Xuan+Hanoi" class="map-btn" target="_blank">📍 同春小吃巷導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">13:00</div>
+                            <div class="event">Cafe Giang 品嚐 80 年創始蛋咖啡 (Cà Phê Trứng)</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">14:30</div>
+                            <div class="event">Orient Spa 60-90分鐘草本腳部/全身按摩放鬆</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">18:30</div>
+                            <div class="event">晚餐：Chả Cả Thăng Long 百年名菜薑黃蒔蘿炒魚塊</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">09:30</div>
-                        <div class="event">文廟－國子監庭園散步（千年古蹟，全平地步道）</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">11:15</div>
-                        <div class="event"><b>同春市場 & 同春小吃巷</b> 體驗在地民情（炸蝦餅、田螺米線、甜湯）</div>
-                        <a href="https://maps.google.com/?q=Ngo+Dong+Xuan+Hanoi" class="map-btn" target="_blank">📍 同春小吃巷導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">13:00</div>
-                        <div class="event">Cafe Giang 品嚐 80 年創始蛋咖啡 (Cà Phê Trứng)</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">14:30</div>
-                        <div class="event">Orient Spa 60-90分鐘草本腳部/全身按摩放鬆</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">18:30</div>
-                        <div class="event">晚餐：Chả Cả Thăng Long 百年名菜薑黃蒔蘿炒魚塊</div>
-                    </li>
-                </ul>
             </div>
 
             <!-- Day 3 -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 3 陸龍灣 (華閭古都 ‧ 白亭寺 ‧ 長安)</span>
-                    <span class="day-date">3/1 (一)</span>
+            <div id="day3" class="day-panel">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">陸龍灣 (華閭古都 ‧ 白亭寺 ‧ 長安)</span>
+                        <span class="day-date">3/1 (一)</span>
+                    </div>
+                    <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村 (包車 Day 1)</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">07:30</div>
+                            <div class="event">包車前往寧平陸龍灣（週一避開週末人潮）</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">09:00</div>
+                            <div class="event"><b>華閭古都 (Hoa Lư)</b> 千年古都平坦古木蔭道散步</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">10:30</div>
+                            <div class="event"><b>白亭寺 (Bái Đính Pagoda)</b> 電瓶車遊覽東南亞最大佛寺</div>
+                            <a href="https://maps.google.com/?q=Bai+Dinh+Pagoda" class="map-btn" target="_blank">📍 白亭寺導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">12:30</div>
+                            <div class="event">午餐：Chợ Quê Ninh Bình 香酥鍋巴與軟嫩山羊肉</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">13:45</div>
+                            <div class="event"><b>長安名勝群 (Tràng An)</b> 4人小木船遊湖（坐著欣賞山水）</div>
+                            <a href="https://maps.google.com/?q=Trang+An+Landscape+Complex" class="map-btn" target="_blank">📍 長安遊船導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">17:00</div>
+                            <div class="event">包車返回河內西湖洲際飯店休息與晚餐</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村 (包車 Day 1)</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">07:30</div>
-                        <div class="event">包車前往寧平陸龍灣（週一避開週末人潮）</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">09:00</div>
-                        <div class="event"><b>華閭古都 (Hoa Lư)</b> 千年古都平坦古木蔭道散步</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">10:30</div>
-                        <div class="event"><b>白亭寺 (Bái Đính Pagoda)</b> 電瓶車遊覽東南亞最大佛寺</div>
-                        <a href="https://maps.google.com/?q=Bai+Dinh+Pagoda" class="map-btn" target="_blank">📍 白亭寺導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">12:30</div>
-                        <div class="event">午餐：Chợ Quê Ninh Bình 香酥鍋巴與軟嫩山羊肉</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">13:45</div>
-                        <div class="event"><b>長安名勝群 (Tràng An)</b> 4人小木船遊湖（坐著欣賞山水）</div>
-                        <a href="https://maps.google.com/?q=Trang+An+Landscape+Complex" class="map-btn" target="_blank">📍 長安遊船導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">17:00</div>
-                        <div class="event">包車返回河內西湖洲際飯店休息與晚餐</div>
-                    </li>
-                </ul>
             </div>
 
             <!-- Day 4 -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 4 下龍灣過夜遊船登船</span>
-                    <span class="day-date">3/2 (二)</span>
+            <div id="day4" class="day-panel">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">下龍灣過夜遊船登船</span>
+                        <span class="day-date">3/2 (二)</span>
+                    </div>
+                    <div class="hotel-tag">🛳️ 住宿：下龍灣豪華過夜遊船 (包車 Day 2)</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">08:30</div>
+                            <div class="event">包車前往下龍灣巡航碼頭（攜帶過夜小包，大行李留洲際）</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">12:00</div>
+                            <div class="event">辦理登船，享用迎賓飲料與船上精緻 Buffet 午餐</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">15:00</div>
+                            <div class="event">驚訝洞 (Sung Sot Cave) 參觀 / 私人陽台看海看書放鬆</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">18:00</div>
+                            <div class="event">甲板日落 Party ➔ 主廚晚餐 ➔ 夜間釣墨魚體驗</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🛳️ 住宿：下龍灣豪華過夜遊船 (包車 Day 2)</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">08:30</div>
-                        <div class="event">包車前往下龍灣巡航碼頭（攜帶過夜小包，大行李留洲際）</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">12:00</div>
-                        <div class="event">辦理登船，享用迎賓飲料與船上精緻 Buffet 午餐</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">15:00</div>
-                        <div class="event">驚訝洞 (Sung Sot Cave) 參觀 / 私人陽台看海看書放鬆</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">18:00</div>
-                        <div class="event">甲板日落 Party ➔ 主廚晚餐 ➔ 夜間釣墨魚體驗</div>
-                    </li>
-                </ul>
             </div>
 
             <!-- Day 5 -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 5 下龍晨間活動 ‧ 纜車 ‧ 回河內</span>
-                    <span class="day-date">3/3 (三)</span>
+            <div id="day5" class="day-panel">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">下龍晨間活動 ‧ 纜車 ‧ 回河內</span>
+                        <span class="day-date">3/3 (三)</span>
+                    </div>
+                    <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村 (包車 Day 3)</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">07:00</div>
+                            <div class="event">晨間彈性活動（長輩睡到自然醒 / 年輕人可登島賞景）</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">08:30</div>
+                            <div class="event">船上早午餐 Buffet ➔ 11:00 退房下船</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">11:30</div>
+                            <div class="event"><b>Sun World 下龍灣雙層跨海纜車 & 太陽輪摩天輪</b> 俯瞰360度海景</div>
+                            <a href="https://maps.google.com/?q=Sun+World+Halong+Complex" class="map-btn" target="_blank">📍 Sun World 導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">16:30</div>
+                            <div class="event">晚餐：Cua Vàng Bãi Cháy（黃金蟹海鮮餐廳）海鮮火鍋名店</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">18:30</div>
+                            <div class="event">包車行駛高速公路返回河內西湖洲際飯店辦理入住</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村 (包車 Day 3)</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">07:00</div>
-                        <div class="event">晨間彈性活動（長輩睡到自然醒 / 年輕人可登島賞景）</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">08:30</div>
-                        <div class="event">船上早午餐 Buffet ➔ 11:00 退房下船</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">11:30</div>
-                        <div class="event"><b>Sun World 下龍灣雙層跨海纜車 & 太陽輪摩天輪</b> 俯瞰360度海景</div>
-                        <a href="https://maps.google.com/?q=Sun+World+Halong+Complex" class="map-btn" target="_blank">📍 Sun World 導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">16:30</div>
-                        <div class="event">晚餐：Cua Vàng Bãi Cháy（黃金蟹海鮮餐廳）海鮮火鍋名店</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">18:30</div>
-                        <div class="event">包車行駛高速公路返回河內西湖洲際飯店辦理入住</div>
-                    </li>
-                </ul>
             </div>
 
-            <!-- Day 6 (Updated) -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 6 主力採買 ‧ 午後泳池 ＆ 夜間酒吧</span>
-                    <span class="day-date">3/4 (四)</span>
+            <!-- Day 6 -->
+            <div id="day6" class="day-panel">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">主力採買 ‧ 午後泳池 ＆ 夜間酒吧</span>
+                        <span class="day-date">3/4 (四)</span>
+                    </div>
+                    <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">08:30 - 10:30</div>
+                            <div class="event">飯店悠閒享用湖畔早餐，睡到自然醒放空</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">11:30 - 14:15</div>
+                            <div class="event"><b>【主力採買】Lotte Mall West Lake</b> 逛街與午餐</div>
+                            <div class="sub-note">商場空間寬敞好逛，可看 Uniqlo 河內限定圖案與伴手禮採買；買完直接載回飯店放戰利品。</div>
+                            <a href="https://maps.google.com/?q=Lotte+Mall+West+Lake+Hanoi" class="map-btn" target="_blank">📍 西湖 Lotte Mall 導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">14:30 - 16:30</div>
+                            <div class="event"><b>飯店放鬆分流時光</b></div>
+                            <div class="sub-note">年輕人：泳池玩水（午後水溫最舒適，游完從容洗頭洗澡晾泳衣）；長輩：湖畔房內陽台午休或大廳喝下午茶。</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">18:00 - 19:30</div>
+                            <div class="event">晚餐：<b>Pizza 4P's</b>（預定 18:00 入座）</div>
+                            <div class="sub-note">享用新鮮布拉塔起司披薩與蟹肉義大利麵。</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">20:00 - 21:30</div>
+                            <div class="event"><b>洲際 Sunset Bar 水上酒吧聚會</b></div>
+                            <div class="sub-note">晚餐墊胃後微醺小酌，吹西湖晚風欣賞水上燈光倒影。</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">08:30 - 10:30</div>
-                        <div class="event">飯店悠閒享用湖畔早餐，睡到自然醒放空</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">11:30 - 14:15</div>
-                        <div class="event"><b>【主力採買】Lotte Mall West Lake</b> 逛街與午餐</div>
-                        <div class="sub-note">商場空間寬敞好逛，可看 Uniqlo 河內限定圖案與伴手禮採買；買完直接載回飯店放戰利品。</div>
-                        <a href="https://maps.google.com/?q=Lotte+Mall+West+Lake+Hanoi" class="map-btn" target="_blank">📍 西湖 Lotte Mall 導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">14:30 - 16:30</div>
-                        <div class="event"><b>飯店放鬆分流時光</b></div>
-                        <div class="sub-note">年輕人：泳池玩水（午後水溫最舒適，游完從容洗頭洗澡晾泳衣）；長輩：湖畔房內陽台午休或大廳喝下午茶。</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">18:00 - 19:30</div>
-                        <div class="event">晚餐：<b>Pizza 4P's</b>（預定 18:00 入座）</div>
-                        <div class="sub-note">享用新鮮布拉塔起司披薩與蟹肉義大利麵。</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">20:00 - 21:30</div>
-                        <div class="event"><b>洲際 Sunset Bar 水上酒吧聚會</b></div>
-                        <div class="sub-note">晚餐墊胃後微醺小酌，吹西湖晚風欣賞水上燈光倒影。</div>
-                    </li>
-                </ul>
             </div>
 
-            <!-- Day 7 (Updated) -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 7 西湖巴亭古蹟 ‧ 越式洗髮 ‧ 夜市</span>
-                    <span class="day-date">3/5 (五)</span>
+            <!-- Day 7 -->
+            <div id="day7" class="day-panel">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">西湖巴亭古蹟 ‧ 越式洗髮 ‧ 夜市</span>
+                        <span class="day-date">3/5 (五)</span>
+                    </div>
+                    <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">09:30 - 10:15</div>
+                            <div class="event"><b>西湖鎮國寺 (Trấn Quốc Pagoda)</b> 千年古寺平地散步</div>
+                            <a href="https://maps.google.com/?q=Tran+Quoc+Pagoda+Hanoi" class="map-btn" target="_blank">📍 鎮國寺導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">10:30 - 11:00</div>
+                            <div class="event"><b>一柱寺 (One Pillar Pagoda) & 巴亭廣場</b> 順路往南法式大道拍照</div>
+                            <a href="https://maps.google.com/?q=One+Pillar+Pagoda+Hanoi" class="map-btn" target="_blank">📍 一柱寺導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">11:00 - 12:15</div>
+                            <div class="event"><b>昇龍皇城遺址 (Imperial Citadel)</b> 世界文化遺產古樹平地散步</div>
+                            <div class="sub-note">彈性補貨備註：若想順路去柳階街樂天中心（Lotte Mart Liễu Giai）看看或補買超市伴手禮，逛完皇城後搭車約 8–10 分鐘可彈性銜接。</div>
+                            <a href="https://maps.google.com/?q=Imperial+Citadel+of+Thang+Long" class="map-btn" target="_blank">📍 昇龍皇城導航</a>
+                            <a href="https://maps.google.com/?q=Lotte+Mart+Lieu+Giai+Hanoi" class="map-btn" target="_blank">📍 柳階街樂天彈性補貨</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">12:30 - 14:00</div>
+                            <div class="event">午餐：Bánh Mì 25 法國麵包 ➔ <b>Kem Tràng Tiền 長錢冰淇淋</b></div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">14:30 - 16:00</div>
+                            <div class="event"><b>越式洗髮 (Vietnamese Shampoo)</b> 頭皮按摩、敷臉與肩頸舒壓</div>
+                            <div class="sub-note">推薦：ILY Beauty & HeadSpa 或 Amora Spa（老城區順路體驗）。</div>
+                            <a href="https://maps.google.com/?q=ILY+Beauty+%26+HeadSpa+23+Hang+Mam+Hanoi" class="map-btn" target="_blank">📍 ILY 頭療導航</a>
+                            <a href="https://maps.google.com/?q=Amora+Spa+Hanoi" class="map-btn" target="_blank">📍 Amora Spa 導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">16:30 - 18:30</div>
+                            <div class="event">返回飯店稍作休息、整理打包伴手禮行李</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">19:00 - 21:00</div>
+                            <div class="event"><b>老城區週末封街夜市</b> 最後採買與告別晚餐</div>
+                            <div class="sub-note">夜市與老城區周邊亦保留最後彈性補貨空間。</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🏨 住宿：河內西湖洲際渡假村</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">09:30 - 10:15</div>
-                        <div class="event"><b>西湖鎮國寺 (Trấn Quốc Pagoda)</b> 千年古寺平地散步</div>
-                        <a href="https://maps.google.com/?q=Tran+Quoc+Pagoda+Hanoi" class="map-btn" target="_blank">📍 鎮國寺導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">10:30 - 11:00</div>
-                        <div class="event"><b>一柱寺 (One Pillar Pagoda) & 巴亭廣場</b> 順路往南法式大道拍照</div>
-                        <a href="https://maps.google.com/?q=One+Pillar+Pagoda+Hanoi" class="map-btn" target="_blank">📍 一柱寺導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">11:00 - 12:15</div>
-                        <div class="event"><b>昇龍皇城遺址 (Imperial Citadel)</b> 世界文化遺產古樹平地散步</div>
-                        <div class="sub-note">彈性補貨備註：若想順路去柳階街樂天中心（Lotte Mart Liễu Giai）看看或補買超市伴手禮，逛完皇城後搭車約 8–10 分鐘可彈性銜接。</div>
-                        <a href="https://maps.google.com/?q=Imperial+Citadel+of+Thang+Long" class="map-btn" target="_blank">📍 昇龍皇城導航</a>
-                        <a href="https://maps.google.com/?q=Lotte+Mart+Lieu+Giai+Hanoi" class="map-btn" target="_blank">📍 柳階街樂天彈性補貨</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">12:30 - 14:00</div>
-                        <div class="event">午餐：Bánh Mì 25 法國麵包 ➔ <b>Kem Tràng Tiền 長錢冰淇淋</b></div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">14:30 - 16:00</div>
-                        <div class="event"><b>越式洗髮 (Vietnamese Shampoo)</b> 頭皮按摩、敷臉與肩頸舒壓</div>
-                        <div class="sub-note">推薦：ILY Beauty & HeadSpa 或 Amora Spa（老城區順路體驗）。</div>
-                        <a href="https://maps.google.com/?q=ILY+Beauty+%26+HeadSpa+23+Hang+Mam+Hanoi" class="map-btn" target="_blank">📍 ILY 頭療導航</a>
-                        <a href="https://maps.google.com/?q=Amora+Spa+Hanoi" class="map-btn" target="_blank">📍 Amora Spa 導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">16:30 - 18:30</div>
-                        <div class="event">返回飯店稍作休息、整理打包伴手禮行李</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">19:00 - 21:00</div>
-                        <div class="event"><b>老城區週末封街夜市</b> 最後採買與告別晚餐</div>
-                        <div class="sub-note">夜市與老城區周邊亦保留最後彈性補貨空間。</div>
-                    </li>
-                </ul>
             </div>
 
             <!-- Day 8 -->
-            <div class="day-card">
-                <div class="day-header">
-                    <span class="day-title">Day 8 整理行李 & 完美賦歸</span>
-                    <span class="day-date">3/6 (六)</span>
+            <div id="day8" class="day-panel">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-title">整理行李 & 完美賦歸</span>
+                        <span class="day-date">3/6 (六)</span>
+                    </div>
+                    <div class="hotel-tag">🏠 溫暖的家</div>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="time">07:00</div>
+                            <div class="event">飯店早餐 ➔ 辦理退房</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">08:00</div>
+                            <div class="event">專車前往內排國際機場 T2（直達約30分鐘）</div>
+                            <a href="https://maps.google.com/?q=Noi+Bai+International+Airport" class="map-btn" target="_blank">📍 機場導航</a>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">08:35</div>
+                            <div class="event">辦理報到、託運、樂天超市退稅與出境（留足 3 小時）</div>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="time">11:40</div>
+                            <div class="event">星宇 JX716 起飛返台（15:20 抵達桃園）</div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="hotel-tag">🏠 溫暖的家</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="time">07:00</div>
-                        <div class="event">飯店早餐 ➔ 辦理退房</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">08:00</div>
-                        <div class="event">專車前往內排國際機場 T2（直達約30分鐘）</div>
-                        <a href="https://maps.google.com/?q=Noi+Bai+International+Airport" class="map-btn" target="_blank">📍 機場導航</a>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">08:35</div>
-                        <div class="event">辦理報到、託運、樂天超市退稅與出境（留足 3 小時）</div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="time">11:40</div>
-                        <div class="event">星宇 JX716 起飛返台（15:20 抵達桃園）</div>
-                    </li>
-                </ul>
             </div>
         </div>
 
@@ -560,13 +695,13 @@
                 <h3>✈️ 航班資訊</h3>
                 <p><strong>去程：</strong>星宇 JX715 | 2/27 (六) 08:10 TPE → 10:30 HAN</p>
                 <p><strong>回程：</strong>星宇 JX716 | 3/6 (六) 11:40 HAN → 15:20 TPE</p>
-                <p><strong>代碼：</strong>FZC8HB</p>
+                <p><strong>訂位代號：</strong>FZC8HB</p>
             </div>
             <div class="info-card">
                 <h3>🚗 交通安排說明</h3>
-                <p><strong>D1 & D8 機場接送：</strong>建議預約 7-9 人座專車（可容納4人+4大行李）。</p>
-                <p><strong>D3 - D5 連續包車：</strong>D3陸龍灣一日遊、D4下龍灣送、D5下龍灣遊玩後接回，連續調派最方便。</p>
-                <p><strong>河內市區：</strong>全面使用 Grab 叫車 App，靈活方便。</p>
+                <p><strong>D1 & D8 機場接送：</strong>預約 7-9 人座專車（可容納 4 人 + 4 件大行李）。</p>
+                <p><strong>D3 - D5 連續包車：</strong>D3 陸龍灣一日遊、D4 下龍灣送船、D5 下龍灣搭纜車與晚餐後接回河內，連續調派最順暢。</p>
+                <p><strong>河內市區：</strong>全面使用 Grab 叫車 App，短程移動靈活方便。</p>
             </div>
         </div>
 
@@ -574,46 +709,60 @@
         <div id="hotel" class="tab-content">
             <div class="info-card">
                 <h3>🏨 河內西湖洲際渡假村</h3>
-                <p><strong>入住日期：</strong>2/27-3/2, 3/3-3/6 (共6晚)</p>
-                <p><strong>特色：</strong>西湖水上建築、平地環境友善、附設 Sunset Bar 水上酒吧與戶外泳池。</p>
+                <p><strong>入住日期：</strong>2/27-3/2, 3/3-3/6（共 6 晚）</p>
+                <p><strong>特色：</strong>西湖水上建築、全平地木棧道對長輩友善、附設 Sunset Bar 水上酒吧與戶外泳池。</p>
                 <a href="https://maps.google.com/?q=InterContinental+Hanoi+Westlake" class="map-btn" target="_blank">📍 Google 地圖導航</a>
             </div>
             <div class="info-card">
-                <h3>🛳️ 下龍灣過夜郵輪</h3>
-                <p><strong>入住日期：</strong>3/2 (二) - 3/3 (三) (1晚)</p>
-                <p><strong>特色：</strong>全包式餐食、陽台房型、含驚訝洞門票與艇船體驗。</p>
+                <h3>🛳️ 下龍灣豪華過夜遊船</h3>
+                <p><strong>入住日期：</strong>3/2 (二) - 3/3 (三)（1 晚）</p>
+                <p><strong>特色：</strong>全包式船上餐食、獨立海景陽台房型、含驚訝洞參觀與晨間彈性登島體驗。</p>
             </div>
         </div>
 
         <!-- 行李清單 -->
         <div id="packing" class="tab-content">
             <div class="info-card">
-                <h3>🧳 隨身與必備物品</h3>
+                <h3>🧳 隨身與必備物品清單</h3>
                 <ul class="check-list">
-                    <li class="check-item"><input type="checkbox"> 護照與越南簽證印本</li>
-                    <li class="check-item"><input type="checkbox"> 美金現金與台幣（當地換匯用）</li>
-                    <li class="check-item"><input type="checkbox"> 泳衣、泳帽（Day 6 下午游泳用）</li>
-                    <li class="check-item"><input type="checkbox"> 輕便雨具、防曬外套、帽子</li>
-                    <li class="check-item"><input type="checkbox"> 舒適好走的運動鞋/防滑鞋</li>
-                    <li class="check-item"><input type="checkbox"> 長輩個人常備藥品、防蚊液</li>
-                    <li class="check-item"><input type="checkbox"> 雙圓孔/扁孔通用轉接頭與萬國充</li>
+                    <li class="check-item"><input type="checkbox"> 護照正本與越南簽證紙本（務必列印）</li>
+                    <li class="check-item"><input type="checkbox"> 美金現鈔與台幣（當地換匯使用）</li>
+                    <li class="check-item"><input type="checkbox"> 泳衣、泳帽（Day 6 下午游泳使用）</li>
+                    <li class="check-item"><input type="checkbox"> 防風薄外套、輕便摺疊雨具、遮陽帽</li>
+                    <li class="check-item"><input type="checkbox"> 舒適好走、具防滑鞋底的運動鞋/休閒鞋</li>
+                    <li class="check-item"><input type="checkbox"> 長輩個人常備藥品、腸胃藥、防蚊液</li>
+                    <li class="check-item"><input type="checkbox"> 行動電源（隨身攜帶勿託運）與充電線</li>
                 </ul>
             </div>
         </div>
 
-        <!-- 預算明細 -->
-        <div id="budget" class="tab-content">
+        <!-- 氣候與穿搭（取代原本的預算明細） -->
+        <div id="weather" class="tab-content">
             <div class="info-card">
-                <h3>💰 估算費用 (每人)</h3>
-                <table>
-                    <tr><th>項目</th><th>預估金額 (NTD)</th></tr>
-                    <tr><td>機票 (星宇航空)</td><td>已支付 (包含在預算內)</td></tr>
-                    <tr><td>洲際渡假村 6晚</td><td>約 NT$12,000 - 15,000</td></tr>
-                    <tr><td>下龍灣過夜船 (含餐)</td><td>約 NT$4,500 - 5,500</td></tr>
-                    <tr><td>3天包車與Grab交通</td><td>約 NT$2,500 - 3,500</td></tr>
-                    <tr><td>餐飲、門票、SPA與纜車</td><td>約 NT$4,000 - 5,000</td></tr>
-                    <tr><td><strong>總計估算</strong></td><td><strong>約 NT$25,000 / 人</strong></td></tr>
-                </table>
+                <h3>🌤️ 2月底 - 3月初 北越氣候概況</h3>
+                <p>此時正值北越冬末春初，整體氣候涼爽宜人，偶爾清晨會有薄霧或毛毛細雨，早晚溫差較明顯。</p>
+                <div class="weather-grid">
+                    <div class="weather-box">
+                        <div class="loc">🏙️ 河內市區 & 陸龍灣</div>
+                        <div class="temp">17°C ~ 24°C</div>
+                        <div class="desc">白天微涼舒適適合散步，早晚偏涼，室內冷氣較弱。</div>
+                    </div>
+                    <div class="weather-box">
+                        <div class="loc">🛳️ 下龍灣海上 & 纜車</div>
+                        <div class="temp">15°C ~ 21°C</div>
+                        <div class="desc">海面與跨海纜車風大體感較冷，甲板賞夕陽需加外套。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🧥 全家人實用穿搭建議</h3>
+                <ul class="outfit-list">
+                    <li><strong>🧅 洋蔥式穿法最推薦：</strong>內搭長袖薄 T 恤、襯衫或薄針織衫，外搭一件<strong>防風薄外套</strong>或輕羽絨背心，白天太陽出來熱了方便穿脫。</li>
+                    <li><strong>👴👵 長輩保暖重點：</strong>下龍灣遊船甲板、清晨搭船遊長安湖面時水氣較重，建議長輩隨身帶一條<strong>薄圍巾或披肩</strong>護住脖子與肩頸。</li>
+                    <li><strong>👟 鞋子挑選原則：</strong>陸龍灣上下小木船、下龍灣參觀鐘乳石洞地面微濕，請務必穿著<strong>鞋底抓地力佳的運動鞋或健走鞋</strong>，避免穿鞋底光滑的拖鞋或高跟鞋。</li>
+                    <li><strong>🏊 泳衣與換洗衣物：</strong>Day 6 下午安排飯店泳池玩水（午後水溫最溫暖），記得攜帶泳衣與泳帽；前往下龍灣過夜船只需帶 1 晚輕便換洗衣物即可。</li>
+                </ul>
             </div>
         </div>
     </div>
@@ -636,13 +785,14 @@
             <span class="nav-icon">🧳</span>
             <span>行李清單</span>
         </button>
-        <button class="nav-item" onclick="switchTab('budget', this)">
-            <span class="nav-icon">💰</span>
-            <span>預算明細</span>
+        <button class="nav-item" onclick="switchTab('weather', this)">
+            <span class="nav-icon">🌤️</span>
+            <span>氣候穿搭</span>
         </button>
     </nav>
 
     <script>
+        // 切換底部主分頁
         function switchTab(tabId, btn) {
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.remove('active');
@@ -653,6 +803,21 @@
             document.getElementById(tabId).classList.add('active');
             btn.classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 切換每日行程日期分頁
+        function switchDay(dayId, pillBtn) {
+            document.querySelectorAll('.day-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.day-pill').forEach(pill => {
+                pill.classList.remove('active');
+            });
+            document.getElementById(dayId).classList.add('active');
+            pillBtn.classList.add('active');
+            
+            // 自動將選中的日期按鈕平滑捲動至可視範圍中央
+            pillBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
     </script>
 </body>
